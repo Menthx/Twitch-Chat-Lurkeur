@@ -1,0 +1,163 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 300px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #0e0e10;
+  color: #efeff1;
+  font-size: 14px;
+}
+
+.container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #bf94ff;
+}
+
+.status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: #3a3a3d;
+  color: #adadb8;
+  transition: background 0.2s, color 0.2s;
+}
+
+.status-badge.active {
+  background: #1a5c2e;
+  color: #00db6b;
+}
+
+.error {
+  background: #3d1a1a;
+  color: #ff6b6b;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.not-twitch {
+  color: #adadb8;
+  text-align: center;
+  padding: 12px 0;
+  font-size: 13px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #adadb8;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+textarea,
+input[type="number"] {
+  background: #18181b;
+  border: 1px solid #3a3a3d;
+  border-radius: 6px;
+  color: #efeff1;
+  padding: 8px 10px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s;
+  font-family: inherit;
+  resize: vertical;
+}
+
+textarea:focus,
+input[type="number"]:focus {
+  border-color: #9147ff;
+}
+
+.intervals {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.intervals label {
+  flex: 1;
+}
+
+.intervals input {
+  width: 100%;
+}
+
+.separator {
+  color: #adadb8;
+  padding-bottom: 9px;
+  flex-shrink: 0;
+}
+
+.countdown {
+  text-align: center;
+  font-size: 12px;
+  color: #adadb8;
+  background: #18181b;
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.countdown span {
+  font-weight: 700;
+  color: #bf94ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #9147ff;
+  color: white;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn:hover {
+  background: #7b2fdb;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn.running {
+  background: #3d1a1a;
+  color: #ff6b6b;
+}
+
+.btn.running:hover {
+  background: #5a2222;
+}

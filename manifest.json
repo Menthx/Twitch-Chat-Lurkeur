@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Twitch Chat Lurkeur",
+  "version": "1.0.4",
+  "description": "Envoie automatiquement un message dans le chat Twitch à intervalles aléatoires",
+  "permissions": ["storage", "activeTab", "tabs", "scripting"],
+  "host_permissions": ["https://www.twitch.tv/*"],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.twitch.tv/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
