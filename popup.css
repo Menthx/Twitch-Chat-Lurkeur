@@ -6,7 +6,7 @@
 
 body {
   width: 300px;
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: "Segoe UI", system-ui, sans-serif;
   background: #0e0e10;
   color: #efeff1;
   font-size: 14px;
@@ -38,7 +38,9 @@ h1 {
   border-radius: 100px;
   background: #3a3a3d;
   color: #adadb8;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 
 .status-badge.active {
@@ -67,6 +69,104 @@ h1 {
   gap: 12px;
 }
 
+/* ── Section messages ── */
+.messages-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.messages-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-label {
+  color: #adadb8;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.msg-count {
+  color: #9147ff;
+  margin-left: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.msg-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.msg-btn {
+  width: 22px;
+  height: 22px;
+  border: 1px solid #3a3a3d;
+  border-radius: 4px;
+  background: #18181b;
+  color: #efeff1;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.msg-btn:hover:not(:disabled) {
+  background: #3a3a3d;
+  border-color: #9147ff;
+}
+
+.msg-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.message-index {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 9px;
+  border-radius: 50%;
+  background: #3a3a3d;
+  color: #bf94ff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.message-row textarea {
+  flex: 1;
+}
+
+.messages-hint {
+  font-size: 11px;
+  color: #6e6e80;
+  font-style: italic;
+}
+
+/* ── Champs génériques ── */
 label {
   display: flex;
   flex-direction: column;
@@ -142,7 +242,9 @@ input[type="number"]:focus {
   cursor: pointer;
   background: #9147ff;
   color: white;
-  transition: background 0.15s, transform 0.1s;
+  transition:
+    background 0.15s,
+    transform 0.1s;
 }
 
 .btn:hover {

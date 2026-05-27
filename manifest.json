@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Twitch Chat Lurkeur",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Envoie automatiquement un message dans le chat Twitch à intervalles aléatoires",
   "permissions": ["storage", "activeTab", "tabs", "scripting"],
   "host_permissions": ["https://www.twitch.tv/*"],

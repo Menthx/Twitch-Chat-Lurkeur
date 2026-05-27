@@ -1,48 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <title>Twitch Chat Timer</title>
-  <link rel="stylesheet" href="popup.css">
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1>Twitch Chat Timer</h1>
-      <div class="status-badge" id="statusBadge">Inactif</div>
-    </header>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Twitch Chat Timer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Twitch Chat Timer</h1>
+        <div class="status-badge" id="statusBadge">Inactif</div>
+      </header>
 
-    <div class="error" id="errorMsg" hidden></div>
+      <div class="error" id="errorMsg" hidden></div>
 
-    <div class="not-twitch" id="notTwitch" hidden>
-      <p>Ouvrez cette extension sur un onglet Twitch.</p>
-    </div>
-
-    <div class="form" id="form">
-      <label>
-        Message
-        <textarea id="message" rows="3" placeholder="Votre message à envoyer..."></textarea>
-      </label>
-
-      <div class="intervals">
-        <label>
-          Min (min)
-          <input type="number" id="minMinutes" min="0.5" max="999" step="0.5" value="5">
-        </label>
-        <div class="separator">—</div>
-        <label>
-          Max (min)
-          <input type="number" id="maxMinutes" min="1" max="999" step="0.5" value="15">
-        </label>
+      <div class="not-twitch" id="notTwitch" hidden>
+        <p>Ouvrez cette extension sur un onglet Twitch.</p>
       </div>
 
-      <div class="countdown" id="countdown" hidden>
-        Prochain message dans <span id="countdownTime">--:--</span>
-      </div>
+      <div class="form" id="form">
+        <!-- Section messages -->
+        <div class="messages-section">
+          <div class="messages-header">
+            <span class="section-label"
+              >Messages <span class="msg-count" id="msgCount">1 / 4</span></span
+            >
+            <div class="msg-controls">
+              <button
+                class="msg-btn"
+                id="removeMsgBtn"
+                title="Supprimer le dernier message"
+                disabled
+              >
+                −
+              </button>
+              <button class="msg-btn" id="addMsgBtn" title="Ajouter un message">
+                +
+              </button>
+            </div>
+          </div>
+          <div class="messages-list" id="messagesList">
+            <!-- Généré dynamiquement par popup.js -->
+          </div>
+          <p class="messages-hint" id="messagesHint" hidden>
+            Un message sera choisi aléatoirement à chaque envoi.
+          </p>
+        </div>
 
-      <button id="toggleBtn" class="btn">Démarrer</button>
+        <div class="intervals">
+          <label>
+            Min (min)
+            <input
+              type="number"
+              id="minMinutes"
+              min="0.5"
+              max="999"
+              step="0.5"
+              value="5"
+            />
+          </label>
+          <div class="separator">—</div>
+          <label>
+            Max (min)
+            <input
+              type="number"
+              id="maxMinutes"
+              min="1"
+              max="999"
+              step="0.5"
+              value="15"
+            />
+          </label>
+        </div>
+
+        <div class="countdown" id="countdown" hidden>
+          Prochain message dans <span id="countdownTime">--:--</span>
+        </div>
+
+        <button id="toggleBtn" class="btn">Démarrer</button>
+      </div>
     </div>
-  </div>
-  <script src="popup.js"></script>
-</body>
+    <script src="popup.js"></script>
+  </body>
 </html>
